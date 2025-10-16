@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trend Benim | Modern E-Ticaret Deneyimi</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> 
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#2563eb',  // Mavi
+                        'primary-hover': '#1d4ed8',
+                        'secondary': '#64748b', // Gri/Mavi
+                        'accent': '#f59e0b',// Turuncu
+                        'accent-hover': '#eab308',
+                        'success': '#10b981',
+                        'danger': '#ef4444',
+                        'background': '#f8fafc',// Sayfa Arka Planı
+                        'surface': '#ffffff', // Kart Arka Planı
+                        'text-dark': '#1e293b',  // Koyu Metin
+                        'border-light': '#e2e8f0',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover-min.css">
+
+    <style>
+        :root {
+            --navbar-height: 60px;
+        }
+
+        body {
+            /* Tailwind sınıflarına taşındı: bg-background text-text-dark */
+            padding-top: var(--navbar-height);
+        }
+
+  
+        
+        /* ÜRÜN KART STİLLERİ - Tailwind uyumlu hale getirildi */
+        .product-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card-divider {
+             border-top: 1px solid var(--border-light);
+        }
+
+        /* ÜRÜN GÖRSELİ HOVER İŞLEMLERİ */
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+            padding-top: 100%;
+            flex-shrink: 0;
+        }
+        .product-main-img, .product-hover-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.4s ease;
+        }
+        .product-card:hover .product-main-img { opacity: 0; }
+        .product-card .product-hover-img { opacity: 0; }
+        .product-card:hover .product-hover-img { opacity: 1; }
+
+        .product-card .p-3 {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* BUTON STİLLERİ - Tailwind karşılıkları inline olarak eklendi, sadece özel stil burada tutuldu */
+        .btn-add-to-cart { 
+            background-color: var(--primary); 
+            color: rgb(8, 8, 8); 
+            border: 1px solid var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            transition: background-color 0.3s, border-color 0.3s; 
+        }
+        .btn-add-to-cart:hover { 
+            background-color: var(--primary-hover); 
+            border-color: var(--primary-hover); 
+            color: rgb(248, 245, 245); 
+        }
+
+        /* SWIPER NAVİGASYON OKLARI İÇİN STİL */
+        .swiper-button-next, .swiper-button-prev {
+            color: var(--primary) !important;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        .swiper-button-next:hover, .swiper-button-prev:hover {
+            opacity: 1;
+        }
+        .swiper-container { padding-bottom: 3rem; }
+        .swiper-pagination-bullet-active { background-color: var(--primary) !important; }
+
+    </style>
+    
+</head>
+<body class="bg-background text-text-dark">
+
+    <div class="toast-container fixed bottom-0 end-0 p-3 z-[1050]">
+    </div>
+
+    <nav id="main-navbar" class="fixed top-0 w-full bg-surface shadow-xl z-50 transition-all duration-300" data-aos="fade-down">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-[var(--navbar-height)]">
+                
+                <a class="flex-shrink-0 text-text-dark text-3xl font-bold" href="#">
+                    TREND <span class="text-primary">Benim</span>
+                </a>
+
+                <div class="hidden lg:flex lg:space-x-8 h-full items-center">
+                    <a class="text-dark font-semibold hover:text-primary transition duration-300" href="#">Yeni</a>
+                    <a class="text-dark font-semibold hover:text-primary transition duration-300" href="#">Kadın</a>
+                    <a class="text-dark font-semibold hover:text-primary transition duration-300" href="#">Erkek</a>
+                    <a class="text-accent font-semibold hover:text-accent-hover transition duration-300" href="#">İndirim!</a>
+                </div>
+
+                <div class="hidden lg:flex items-center space-x-3">
+                    <button class="p-2 rounded-full text-secondary hover:text-primary hover:bg-primary/10 transition"><i class="fas fa-search"></i></button>
+                    <button class="p-2 rounded-full text-secondary hover:text-primary hover:bg-primary/10 transition"><i class="fas fa-user"></i></button>
+                    
+                    <button class="p-2 rounded-full text-danger relative hover:bg-danger/10 transition">
+                        <i class="fas fa-heart"></i>
+                        <span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-danger text-white text-xs">3</span>
+                    </button>
+                    
+                    <button class="ml-3 px-4 py-2 bg-primary text-white rounded-full relative hvr-icon-pulse-grow hover:bg-primary-hover transition">
+                        <i class="fas fa-shopping-cart fa-icon"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-white text-xs font-bold">1</span>
+                    </button>
+                </div>
+
+                <button id="mobile-menu-button" class="lg:hidden p-2 rounded-md text-secondary hover:text-primary" type="button" aria-controls="mobile-menu" aria-expanded="false">
+                    <span class="sr-only">Menüyü Aç</span>
+                    <i class="fas fa-bars h-6 w-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-surface shadow-inner absolute w-full top-[var(--navbar-height)]">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-semibold text-text-dark hover:bg-primary/10 hover:text-primary">Yeni</a>
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-semibold text-text-dark hover:bg-primary/10 hover:text-primary">Kadın</a>
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-semibold text-text-dark hover:bg-primary/10 hover:text-primary">Erkek</a>
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-semibold text-accent hover:bg-accent/10 hover:text-accent-hover">İndirim!</a>
+
+                <div class="pt-4 border-t border-border-light flex justify-center space-x-4">
+                    <button class="p-2 rounded-full text-secondary hover:text-primary hover:bg-primary/10 transition"><i class="fas fa-search"></i></button>
+                    <button class="p-2 rounded-full text-secondary hover:text-primary hover:bg-primary/10 transition"><i class="fas fa-user"></i></button>
+                    <button class="p-2 rounded-full text-danger relative hover:bg-danger/10 transition"><i class="fas fa-heart"></i></button>
+                    <button class="p-2 rounded-full bg-primary text-white hover:bg-primary-hover transition relative"><i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <header class="text-center mb-10" data-aos="fade-up">
+            <h1 class="text-4xl lg:text-5xl font-extrabold text-dark">Haftanın Trend Ürünleri</h1>
+            <p class="text-lg text-secondary">Sadece popüler olan değil, aynı zamanda size özel olanlar.</p>
+        </header>
+
+        <section class="mb-10">
+            <div class="swiper swiper-container">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="p-8 text-center text-white rounded-xl w-full" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">
+                            <h2 class="text-3xl lg:text-4xl font-bold" data-aos="fade-right" data-aos-delay="200">2025 Koleksiyonu Yayında</h2>
+                            <p class="text-xl">Şimdi %30'a varan indirimle keşfet!</p>
+                            <button class="bg-accent text-white text-lg font-semibold py-3 px-6 rounded-full mt-5 hvr-grow hover:bg-accent-hover transition" data-aos="fade-up" data-aos-delay="400">Hemen Alışverişe Başla <i class="fas fa-arrow-right ms-2"></i></button>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="p-8 text-center text-white rounded-xl w-full" style="background: linear-gradient(135deg, #f59e0b, #eab308);">
+                            <h2 class="text-3xl lg:text-4xl font-bold">Yaz Fırsatları Kaçırma</h2>
+                            <p class="text-xl">Son 48 saat! Stoklar tükenmeden sepete ekle.</p>
+                            <button class="bg-primary text-white text-lg font-semibold py-3 px-6 rounded-full mt-5 hvr-grow hover:bg-primary-hover transition">Tüm Fırsatlar <i class="fas fa-tag ms-2"></i></button>
+                        </div>
+                    </div>
+                   <div class="swiper-slide">
+    <div class="p-8 text-center text-white rounded-xl w-full h-full flex flex-col justify-center items-center" style="background: linear-gradient(135deg, #10b981, #059669);">
+        <h2 class="text-3xl lg:text-4xl font-bold">Ücretsiz Kargo İmkanı</h2>
+        <p class="text-xl mt-2 mb-4">Tüm Türkiye'ye 150 TL üzeri siparişlerde geçerli.</p> <button class="bg-white text-text-dark text-lg font-semibold py-3 px-6 rounded-full mt-5 hvr-grow hover:bg-gray-100 transition">Detaylar <i class="fas fa-truck ml-2 text-primary"></i></button> </div>
+</div>
+                    </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </section>
+
+
+        <h2 class="font-bold mb-6 mt-10 text-dark text-3xl" data-aos="fade-up">Öne Çıkan Ürünler</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            
+            <div data-aos="zoom-in-up" data-aos-delay="100">
+                <div class="product-card shadow-lg">
+                    <div class="product-image-container">
+                        <img src="https://i.pinimg.com/736x/0a/8d/d1/0a8dd1337e0217b2a7a6e77fd161baa2.jpg" class="product-main-img" alt="Ana Ürün Görseli">
+                        <img src="https://i.pinimg.com/1200x/b3/5a/4c/b35a4c3bf670f216a3683b62e69ed1cc.jpg" class="product-hover-img" alt="Hover Ürün Görseli">
+                    </div>
+                    <div class="p-4 flex flex-col text-center">
+                        <div class="flex flex-col justify-center items-center mb-2">
+                            <span class="bg-accent text-white text-xs font-semibold px-2 py-0.5 rounded-full mb-1">İndirim!</span>
+                            <div class="flex items-center">
+                                <span class="text-secondary text-sm line-through mr-2">999 TL</span>
+                                <span class="font-bold text-danger text-xl">749 TL</span>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="text-dark no-underline hvr-grow-shadow">
+                            <h5 class="font-semibold text-dark truncate mt-1 text-center text-lg">Premium Deri Sırt Çantası</h5>
+                        </a>
+                        <p class="text-secondary text-sm mb-3 text-center">Çok satanlar listesinde!</p>
+
+                        <div class="flex justify-between items-center mt-auto pt-3 product-card-divider"> 
+                            <button class="p-2 border border-border-light rounded-lg text-danger hvr-buzz-out hover:bg-danger/10 transition" title="Favorilere Ekle"><i class="fas fa-heart"></i></button>
+                            <button class="p-2 border border-primary rounded-lg text-primary hvr-pulse-grow hover:bg-primary hover:text-white transition" title="Hızlı Görüntüle"><i class="fas fa-eye"></i></button>
+                            <button class="btn-add-to-cart hvr-icon-pulse-grow add-to-cart-btn" title="Sepete Ekle"><i class="fas fa-shopping-cart fa-icon"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div data-aos="zoom-in-up" data-aos-delay="200">
+                <div class="product-card shadow-lg">
+                    <div class="product-image-container">
+                        <img src="https://i.pinimg.com/736x/1e/86/67/1e8667e8a015eb615d1929592322c0f7.jpg" class="product-main-img" alt="Ana Ürün Görseli">
+                        <img src="https://i.pinimg.com/1200x/6a/33/29/6a332901e28f67f4c5bf172d63d4092f.jpg" class="product-hover-img" alt="Hover Ürün Görseli">
+                    </div>
+                    <div class="p-4 flex flex-col text-center">
+                        <div class="flex flex-col justify-center items-center mb-2">
+                            <span class="font-bold text-dark text-xl">499 TL</span>
+                        </div>
+                        <a href="#" class="text-dark no-underline hvr-grow-shadow">
+                            <h5 class="font-semibold text-dark truncate mt-1 text-center text-lg">Minimalist Akıllı Saat</h5>
+                        </a>
+                        <p class="text-secondary text-sm mb-3 text-center">Yeni Nesil Teknoloji</p>
+                        <div class="flex justify-between items-center mt-auto pt-3 product-card-divider">
+                            <button class="p-2 border border-border-light rounded-lg text-danger hvr-buzz-out hover:bg-danger/10 transition" title="Favorilere Ekle"><i class="fas fa-heart"></i></button>
+                            <button class="p-2 border border-primary rounded-lg text-primary hvr-pulse-grow hover:bg-primary hover:text-white transition" title="Hızlı Görüntüle"><i class="fas fa-eye"></i></button>
+                            <button class="btn-add-to-cart hvr-icon-pulse-grow add-to-cart-btn" title="Sepete Ekle"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div data-aos="zoom-in-up" data-aos-delay="300">
+                <div class="product-card shadow-lg">
+                    <div class="product-image-container">
+                        <img src="https://i.pinimg.com/736x/65/92/6c/65926c8c5119122a6db18b459fc9af20.jpg" class="product-main-img" alt="Ana Ürün Görseli">
+                        <img src="https://i.pinimg.com/736x/fa/73/2d/fa732db5fdc8219c22db5b2d75dacc0d.jpg" class="product-hover-img" alt="Hover Ürün Görseli">
+                    </div>
+                    <div class="p-4 flex flex-col text-center">
+                        <div class="flex flex-col justify-center items-center mb-2">
+                            <span class="font-bold text-dark text-xl">129 TL</span>
+                        </div>
+                        <a href="#" class="text-dark no-underline hvr-grow-shadow">
+                            <h5 class="font-semibold text-dark truncate mt-1 text-center text-lg">Örgü Tasarım Kazak</h5>
+                        </a>
+                        <p class="text-secondary text-sm mb-3 text-center">Mevsimlik Favori</p>
+                        <div class="flex justify-between items-center mt-auto pt-3 product-card-divider">
+                            <button class="p-2 border border-border-light rounded-lg text-danger hvr-buzz-out hover:bg-danger/10 transition" title="Favorilere Ekle"><i class="fas fa-heart"></i></button>
+                            <button class="p-2 border border-primary rounded-lg text-primary hvr-pulse-grow hover:bg-primary hover:text-white transition" title="Hızlı Görüntüle"><i class="fas fa-eye"></i></button>
+                            <button class="btn-add-to-cart hvr-icon-pulse-grow add-to-cart-btn" title="Sepete Ekle"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div data-aos="zoom-in-up" data-aos-delay="400">
+                <div class="product-card shadow-lg">
+                    <div class="product-image-container">
+                        <img src="https://i.pinimg.com/736x/65/e6/83/65e6838b5bfca0e04ad30b1db07953d7.jpg" class="product-main-img" alt="Ana Ürün Görseli">
+                        <img src="https://i.pinimg.com/736x/15/ea/35/15ea356861883bb55ec123e7e77adc5b.jpg" class="product-hover-img" alt="Hover Ürün Görseli">
+                    </div>
+                    <div class="p-4 flex flex-col text-center">
+                        <div class="flex flex-col justify-center items-center mb-2">
+                            <span class="bg-success text-white text-xs font-semibold px-2 py-0.5 rounded-full mb-1">Stokta</span>
+                            <span class="font-bold text-dark text-xl">199 TL</span>
+                        </div>
+                        <a href="#" class="text-dark no-underline hvr-grow-shadow">
+                            <h5 class="font-semibold text-dark truncate mt-1 text-center text-lg">Metal Çerçeveli Güneş Gözlüğü</h5>
+                        </a>
+                        <p class="text-secondary text-sm mb-3 text-center">Yaz Hiti!</p>
+                        <div class="flex justify-between items-center mt-auto pt-3 product-card-divider">
+                            <button class="p-2 border border-border-light rounded-lg text-danger hvr-buzz-out hover:bg-danger/10 transition" title="Favorilere Ekle"><i class="fas fa-heart"></i></button>
+                            <button class="p-2 border border-primary rounded-lg text-primary hvr-pulse-grow hover:bg-primary hover:text-white transition" title="Hızlı Görüntüle"><i class="fas fa-eye"></i></button>
+                            <button class="btn-add-to-cart hvr-icon-pulse-grow add-to-cart-btn" title="Sepete Ekle"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="bg-text-dark text-white pt-10 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-8">
+                <div class="mb-4">
+                    <h5 class="text-primary text-xl font-bold">TREND <span class="text-white">Benim</span></h5>
+                    <p class="text-sm text-secondary">Modern alışverişin adresi. En son trendleri yakalayın.</p>
+                </div>
+                <div class="mb-4">
+                    <h5 class="font-bold text-lg mb-2">Kategoriler</h5>
+                    <ul class="list-none space-y-1 text-sm">
+                        <li><a href="#" class="text-white no-underline hover:text-primary transition">Yeni Gelenler</a></li>
+                        <li><a href="#" class="text-white no-underline hover:text-primary transition">Aksesuarlar</a></li>
+                        <li><a href="#" class="text-white no-underline hover:text-primary transition">Ayakkabılar</a></li>
+                    </ul>
+                </div>
+                <div class="mb-4">
+                    <h5 class="font-bold text-lg mb-2">Kurumsal</h5>
+                    <ul class="list-none space-y-1 text-sm">
+                        <li><a href="#" class="text-white no-underline hover:text-primary transition">Hakkımızda</a></li>
+                        <li><a href="#" class="text-white no-underline hover:text-primary transition">Gizlilik Politikası</a></li>
+                        <li><a href="#" class="text-white no-underline hover:text-primary transition">Sipariş Takibi</a></li>
+                    </ul>
+                </div>
+                <div class="mb-4">
+                    <h5 class="font-bold text-lg mb-2">Bizi Takip Edin</h5>
+                    <div class="flex text-2xl space-x-4">
+                        <a href="#" class="text-white hvr-grow hover:text-primary transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white hvr-grow hover:text-primary transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white hvr-grow hover:text-primary transition"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center py-4 border-t border-border-light text-sm text-secondary">
+                &copy; 2025 Trend Market. Tüm Hakları Saklıdır.
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Mobil Menü Toggle İşlevi (Vanilla JS)
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = menuButton.querySelector('i');
+
+            // ❌ Bootstrap JS kaldırıldığı için yeni bir Toast işlevi gerekiyor.
+            // Bootstrap Toast'un yerine basit bir Vanilla JS/Tailwind uyumlu işlev oluşturulmalı.
+            // Şu anki Toast fonksiyonu hala Bootstrap'in `new bootstrap.Toast()`'una bağımlı. 
+            // Şimdilik bu kısmı koruyup sadece `bootstrap.bundle.min.js`'yi geri eklememiz gerekiyor.
+
+            // Eğer Bootstrap JS'i eklemek İSTEMİYORSANIZ, aşağıdaki `showToast` fonksiyonunun
+            // tamamen Vanilla JS ile DOM manipülasyonu yapacak şekilde yeniden yazılması gerekir.
+            // En hızlı çözüm için Bootstrap JS'i ekleyelim:
+            
+            // DİKKAT: Bootstrap JS'i eklemezseniz, Toast ve Navbar açma/kapama çalışmaz. 
+            // Şu anki kodda Bootstrap JS'i sildik, bu yüzden Navbar Toggle'ı Vanilla JS ile yazdım.
+            // Toast için de en basiti, Vanilla JS'e çevirmek yerine Bootstrap JS'i geri eklemektir.
+            // **Ancak madem her şeyi çıkardık, Bootstrap'i tamamen silelim ve Toast'u Tailwind ile yapalım.**
+            
+            // MOBİL MENÜ İŞLEVİ (SAF VANILLA JS)
+            menuButton.addEventListener('click', () => {
+                const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+
+                if (isExpanded) {
+                    mobileMenu.classList.add('hidden');
+                    menuButton.setAttribute('aria-expanded', 'false');
+                    menuIcon.classList.remove('fa-times');
+                    menuIcon.classList.add('fa-bars');
+                } else {
+                    mobileMenu.classList.remove('hidden');
+                    menuButton.setAttribute('aria-expanded', 'true');
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-times');
+                }
+            });
+        });
+
+        // TOAST BİLDİRİMİ FONKSİYONU - Bootstrap'ten tamamen arındırıldı.
+        function showToast(message, type = 'success') {
+            const toastContainer = document.querySelector('.toast-container');
+            if (!toastContainer) return;
+
+            // Renk sınıfını belirle
+            let bgColorClass = 'bg-success';
+            if (type === 'danger') bgColorClass = 'bg-danger';
+            if (type === 'accent') bgColorClass = 'bg-accent';
+            if (type === 'primary') bgColorClass = 'bg-primary';
+
+            const toast = document.createElement('div');
+            // Tailwind sınıflarıyla yeniden yazıldı
+            toast.className = `p-4 rounded-lg shadow-xl text-white ${bgColorClass} flex items-center justify-between space-x-4 mb-3 transition-opacity duration-300 opacity-0`;  
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+
+            toast.innerHTML = `
+                <div class="text-sm font-medium">${message}</div>
+                <button type="button" class="text-white hover:opacity-75 focus:outline-none close-toast-btn" aria-label="Kapat">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            toastContainer.prepend(toast); // En üste ekle
+
+            // Açılış Animasyonu
+            setTimeout(() => {
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+            }, 10);
+
+            // Otomatik Kapatma
+            const hideTimeout = setTimeout(() => {
+                hideToast(toast);
+            }, 3000);
+            
+            // Manuel Kapatma
+            toast.querySelector('.close-toast-btn').addEventListener('click', () => {
+                clearTimeout(hideTimeout);
+                hideToast(toast);
+            });
+        }
+
+        // Toast Kapatma Animasyonu
+        function hideToast(toast) {
+            toast.classList.remove('opacity-100');
+            toast.classList.add('opacity-0');
+            setTimeout(() => {
+                toast.remove();
+            }, 300); // CSS transition süresi
+        }
+        
+        let cartItemCount = 1;
+        const cartCountElement = document.getElementById('cart-count');
+
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 50,
+        });
+
+        // SWIPER DÜZELTİLMİŞ KOD: Aynı kaldı
+        const swiper = new Swiper('.swiper-container', {
+            loop: true,
+            slidesPerView: 1,
+            spaceBetween: 30,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+
+        // SEPETE EKLE BUTON İŞLEVİ - Sadece Toast Çağrısı Güncellendi
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                cartItemCount++;
+                cartCountElement.textContent = cartItemCount;
+
+                const productCard = this.closest('.product-card');
+                const productName = productCard ? productCard.querySelector('h5').textContent : 'Ürün';
+                
+                const originalContent = this.innerHTML;
+                
+                // Tailwind success buton sınıfları kullanıldı
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                this.classList.remove('btn-add-to-cart', 'hvr-icon-pulse-grow', 'hover:bg-primary-hover');
+                this.classList.add('bg-success', 'border-success', 'hover:bg-success');
+                
+                showToast(`✅ "${productName}" sepete eklendi!`, 'success');
+
+                setTimeout(() => {
+                    this.innerHTML = originalContent;
+                    this.classList.remove('bg-success', 'border-success', 'hover:bg-success');
+                    this.classList.add('btn-add-to-cart', 'hvr-icon-pulse-grow');
+                }, 1500);
+            });
+        });
+
+    </script>
+
+</body>
+</html>
